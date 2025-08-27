@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Shortener</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      margin-bottom: 30px;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 300px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+    ol {
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .url-info {
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 URL Shortener</h1>
+
+  <form action="/url" method="POST">
+    <input type="text" name="url" placeholder="Enter full URL (e.g., https://example.com)" required />
+    <button type="submit">Shorten URL</button>
+  </form>
+
+  <h2>🔗 All Shortened URLs</h2>
+  <ol>
+    <% if (allUrls.length === 0) { %>
+      <p>No URLs shortened yet.</p>
+    <% } else { %>
+      <% allUrls.forEach(url => { %>
+        <li>
+          <a href="/url/<%= url.shortid %>" target="_blank">/<%= url.shortid %></a>
+          <div class="url-info">
+            → <%= url.redirectUrl %><br>
+            Visits: <%= url.visithistory.length %>
+          </div>
+        </li>
+      <% }) %>
+    <% } %>
+  </ol>
+
+</body>
+</html>
